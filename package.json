@@ -1,0 +1,23 @@
+{
+  "name": "acy-bridge",
+  "version": "1.0.0",
+  "description": "ACY Securities broker bridge — receives Arcis AI trade signals, executes on MT5 via MetaApi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "metaapi.cloud-sdk": "^29.3.3",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

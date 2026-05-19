@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Connect your account — ACY Securities</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.06);
+    padding: 36px 32px 28px;
+  }
+  .logo {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .logo-mark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #c8102e;
+    color: #fff;
+    border-radius: 4px;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+  }
+  .logo-tag {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    color: #6b7280;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    text-align: center;
+    color: #1a1a1a;
+  }
+  .subhead {
+    font-size: 13px;
+    color: #6b7280;
+    text-align: center;
+    margin: 0 0 24px;
+    line-height: 1.55;
+  }
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4b5563;
+    margin: 14px 0 6px;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #f9fafb;
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    font-family: inherit;
+  }
+  input:focus { border-color: #c8102e; background: #ffffff; }
+  .terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0 14px;
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .terms input { margin-top: 2px; flex-shrink: 0; }
+  .security-notice {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #065f46;
+    line-height: 1.5;
+    margin: 14px 0 18px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .security-notice .lock {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .btn {
+    width: 100%;
+    height: 46px;
+    background: #c8102e;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+    font-family: inherit;
+  }
+  .btn:hover { background: #a90d26; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; }
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 22px;
+    letter-spacing: 0.02em;
+  }
+  .status {
+    text-align: center;
+    font-size: 12px;
+    color: #065f46;
+    margin-top: 12px;
+    font-weight: 600;
+    display: none;
+  }
+  .status.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-mark">ACY <span style="font-weight:400;font-size:14px;">Securities</span></div>
+      <div class="logo-tag">Official broker portal</div>
+    </div>
+
+    <h1>Connect your account to Arcis AI</h1>
+    <p class="subhead">Sign in with your ACY trading credentials to authorise Arcis AI to send signals to your MT5 account.</p>
+
+    <form id="connectForm" autocomplete="off">
+      <label for="accountId">Account ID</label>
+      <input type="text" id="accountId" name="accountId" placeholder="e.g. 12345678" required autocomplete="off"/>
+
+      <label for="password">Trading password</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="new-password"/>
+
+      <label class="terms">
+        <input type="checkbox" id="agree" required/>
+        <span>I agree to allow Arcis AI to send trade signals to my account. I understand I can revoke access at any time from my ACY client area.</span>
+      </label>
+
+      <div class="security-notice">
+        <span class="lock">🔒</span>
+        <div><b>Your credentials are handled entirely by ACY Securities.</b><br>Arcis AI does not receive, store, or have access to your account details.</div>
+      </div>
+
+      <button class="btn" type="submit" id="submitBtn">Connect Account</button>
+      <div class="status" id="status">Connected — returning to Arcis AI…</div>
+    </form>
+
+    <div class="footer">Powered by ACY Securities &middot; Your details are secure</div>
+  </div>
+
+<script>
+  // Demo mockup: in production this page lives on ACY infrastructure and
+  // authenticates against the broker's systems. For the POC it generates a
+  // fake clientRef and posts it to the embedding window.
+  (function(){
+    var form = document.getElementById('connectForm');
+    var btn = document.getElementById('submitBtn');
+    var status = document.getElementById('status');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var accountId = (document.getElementById('accountId').value || '').trim();
+      var pwd = document.getElementById('password').value || '';
+      var agree = document.getElementById('agree').checked;
+      if (!accountId || !pwd || !agree) return;
+      btn.disabled = true;
+      btn.textContent = 'Connecting…';
+      // Simulate broker-side handshake
+      setTimeout(function(){
+        var clientRef = 'ACY-DEMO-' + accountId;
+        status.classList.add('show');
+        try {
+          window.parent.postMessage({ type: 'acy-connected', clientRef: clientRef }, '*');
+        } catch (err) { /* embedded iframe parent may be cross-origin */ }
+        setTimeout(function(){
+          btn.textContent = 'Connected';
+          btn.style.background = '#10b981';
+        }, 400);
+      }, 700);
+    });
+  })();
+</script>
+</body>
+</html>
